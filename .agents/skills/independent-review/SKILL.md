@@ -30,9 +30,9 @@ No incluyas tu opinión ("creo que está bien", "lo difícil fue…").
 |---|---|
 | Criterios | ¿Cada criterio de aceptación se cumple con evidencia concreta? |
 | Correctitud | ¿Casos borde, errores, async sin `await`, índices posiblemente `undefined`? |
-| Tests | ¿La lógica nueva tiene test? ¿Los tests fallarían si el código estuviera mal? ¿`tests/unit` sin red? |
+| Tests | ¿Código de AI Engineering tiene unit test en `tests/unit` (sin red)? ¿Tests de API usan Playwright (`tests/api/*.spec.ts` con `{ request }`)? ¿Fallarían si el código estuviera mal? |
 | Reglas del repo | Imports `.js`; salida LLM vía `generateObject`+Zod; veredicto determinista; proveedor solo en `src/llm/`; `raw` reenviado en Gemini. |
-| Seguridad | Sin secretos ni `.env` en el diff; sin datos sensibles en prompts; el agente/HTTP no apunta a producción ni ejecuta métodos destructivos sin control. |
+| Seguridad | Sin secretos, `.env`, `plans/active/` ni `plans/archive/` en el diff; sin datos sensibles en prompts; el agente/HTTP no apunta a producción ni ejecuta métodos destructivos sin control. |
 | Alcance | ¿Hay cambios fuera del checkpoint? ¿Se relajó `tsconfig` o se saltaron tests? |
 | Revertibilidad | ¿El commit es atómico y `git revert` lo deshace sin romper checkpoints previos? |
 | IA (si aplica) | ¿Se midió con `npm run eval:qa` antes/después? ¿Las métricas empeoraron? |

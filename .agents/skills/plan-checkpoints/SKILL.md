@@ -28,12 +28,9 @@ description: >-
    - Asigna rol (`implementer` o `mechanic`) y `review: required` a todo lo que toque lógica, seguridad o `src/llm/`.
 5. **Copia la tabla de checkpoints** a PROGRESS.md (todos ⬜ pending) y rellena el Resumen.
 6. **Pide aprobación** al usuario mostrando objetivo + lista de checkpoints. Al aprobar, estado `approved`.
-7. **Crea la rama y el commit del plan:**
+7. **Crea la rama** (los archivos en `plans/active/` están en `.gitignore` y **no se commitean**):
    ```powershell
    git switch -c "plan/$slug"
-   git add "plans/active/$slug"
-   git commit -m "docs(plan): $slug"
-   git push -u origin "plan/$slug"   # si no hay remoto, omitir y avisar
    ```
 
 ## Validación

@@ -13,7 +13,7 @@ description: >-
 1. **Confirma el entorno.** Pide la base URL de un entorno de pruebas (nunca producción) y si requiere auth. Los tokens van a `.env` (p.ej. `API_TOKEN`), nunca al código ni al prompt.
 2. **Spec** en `qa/specs/<api>.openapi.json`. Si el usuario no tiene spec, constrúyela a partir de la documentación con los status de error explícitos (400/401/404...): la IA genera mejores casos cuanto más precisa es la spec.
 3. **Contrato** en `src/qa/schemas.ts` (o `src/qa/schemas/<api>.ts` si crece): un schema Zod por recurso, como `PostSchema`.
-4. **Tests deterministas** en `tests/api/<api>.test.ts` copiando el patrón de `tests/api/posts.test.ts`: happy path + contrato, 404, validación, tiempo de respuesta. Usa `api(method, path, body, baseUrl)`.
+4. **Tests deterministas en Playwright** en `tests/api/<api>.spec.ts` copiando el patrón de `tests/api/posts.spec.ts` (`@playwright/test` con `{ request }` y schemas Zod): happy path + contrato, 404, validación, tiempo de respuesta. No escribas tests unitarios para endpoints de la API.
 5. **Auth** (si aplica): extiende `src/qa/api-client.ts` para leer el header desde env; no hardcodees.
 6. **Pipeline IA:**
    ```powershell

@@ -16,7 +16,7 @@ description: >-
    npm run verify
    ```
    Corre también la "Verificación extra" del checkpoint si existe.
-2. **Alcance** — `git status` y `git diff --stat`: solo archivos del checkpoint. Nada de `.env`, `.data/`, `node_modules/`.
+2. **Alcance** — `git status` y `git diff --stat`: solo archivos del checkpoint. Nada de `.env`, `.data/`, `plans/active/`, `plans/archive/`, `node_modules/`.
 3. **Review** — si el checkpoint es `review: required`, lanza el agente `reviewer` (skill `independent-review`) con contexto limpio: diff + criterios + AGENTS.md. Solo continúa con `APPROVE`. Con `REQUEST_CHANGES`, vuelve al implementer.
 4. **Commit atómico** (un checkpoint = un commit):
    ```powershell
@@ -26,15 +26,10 @@ description: >-
    $hash = git rev-parse --short HEAD
    ```
    Si no hay remoto (`git remote` vacío): no falles; anota `Push: ⏳ sin remoto` y avisa al usuario.
-5. **Registrar progreso** (commit separado, append-only — nunca se revierte):
-   - Fila del CP en la tabla: `✅ done`, commit `$hash`, push ✅, review APPROVE, fecha.
+5. **Registrar progreso (solo en local, sin commitear)** — `plans/active/` está en `.gitignore`:
+   - Fila del CP en la tabla de `plans/active/<slug>/PROGRESS.md`: `✅ done`, commit `$hash`, push ✅, review APPROVE, fecha.
    - Entrada nueva arriba en "Log" con qué se hizo, verificación, review y `git revert $hash`.
    - Actualiza "Resumen" (dónde estamos / avanzado / qué sigue / bloqueos).
-   ```powershell
-   git add plans/active/<slug>/PROGRESS.md
-   git commit -m "chore(progress): <slug> CP-XX done $hash"
-   git push
-   ```
    Esta edición mecánica puede delegarse al agente `mechanic`.
 
 ## Revertir CP-XX
@@ -46,7 +41,7 @@ Usa `git revert` (seguro con historial pusheado). **Nunca** `git reset --hard` n
    npm run verify
    git push
    ```
-4. Registra en PROGRESS.md: estado `⏪ reverted`, entrada en Log con motivo y hash del revert; commit `chore(progress): <slug> CP-XX reverted`.
+4. Registra en `PROGRESS.md` (local, sin commitear): estado `⏪ reverted`, entrada en Log con motivo y hash del revert.
 
 ## Cierre del plan
-Cuando todos los CP estén ✅: review final independiente del rango `Base..HEAD`, actualizar docs, merge de `plan/<slug>`, y mover la carpeta a `plans/archive/<YYYY-MM-DD>-<slug>/`.
+Cuando todos los CP estén ✅: review final independiente del rango `Base..HEAD`, actualizar docs, merge de `plan/<slug>` a `main` y mover la carpeta local a `plans/archive/<YYYY-MM-DD>-<slug>/`.

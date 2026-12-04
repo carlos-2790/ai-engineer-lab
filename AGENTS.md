@@ -8,13 +8,15 @@ Laboratorio de AI Engineering aplicado a QA Automation de APIs, en TypeScript (N
 - `src/tools/`, `src/agents/` tool calling y loop de agente.
 - `src/qa/` generación de casos con IA, runner determinista, triage, promoción.
 - `src/qa/evals/` API simulada con bugs sembrados y eval de calidad de la IA.
-- `tests/unit` (sin red), `tests/api` (red; `generated/` = casos aprobados por humanos).
+- `tests/api/` tests automatizados de API en **Playwright** (`@playwright/test`, `*.spec.ts` con `request`; `generated/` = casos aprobados por humanos).
+- `tests/unit/` tests unitarios en **Vitest** (sin red) **exclusivamente** para código interno de AI Engineering/framework (`src/llm/`, `src/tools/`, `src/agents/`, simulador de evals). Nunca escribir tests unitarios para endpoints de la API bajo prueba.
 
 ## Comandos
 | Para | Comando |
 |---|---|
-| Gate obligatorio antes de cada commit | `npm run verify` (typecheck + unit) |
-| Tests de API (red + juez LLM si hay key) | `npm run test:api` |
+| Gate obligatorio antes de cada commit | `npm run verify` (typecheck + unit de código IA) |
+| Tests de API en Playwright (red + juez LLM si hay key) | `npm run test:api` |
+| Abrir reporte HTML de Playwright | `npm run test:api:report` |
 | Generar casos con IA + triage | `npm run qa:ai` |
 | Aprobar casos generados | `npm run qa:promote` |
 | Medir calidad de la IA | `npm run eval:qa` |
@@ -27,8 +29,9 @@ Entorno: Windows + PowerShell 5.1. No uses `&&` en la terminal (sí dentro de sc
 - **El veredicto pass/fail es determinista.** La IA genera, propone y explica; no decide si un test pasa (excepción acotada: `judge()` con criterio explícito).
 - No agregues dependencias al proveedor fuera de `src/llm/`. El resto del código depende de `LLMClient`.
 - Gemini: reenvía `raw` del mensaje del modelo (thought signatures). Modelo por defecto: `GEMINI_MODEL` en `.env`.
-- Tests unitarios usan un LLM falso; nada de red en `tests/unit`.
-- Nunca leas, imprimas ni subas `.env`. No envíes secretos ni datos personales en prompts.
+- Tests de API: siempre en **Playwright** (`@playwright/test`, `tests/api/*.spec.ts`, usando `{ request }`).
+- Tests unitarios (`tests/unit/*.test.ts`, Vitest): **solo** al modificar o crear código de AI Engineering/framework (`src/llm/`, `src/tools/`, `src/agents/`, `src/qa/evals/`), usando un LLM falso y sin red.
+- Nunca leas, imprimas ni subas `.env`. Nunca subas ni commitees `plans/active/` ni `plans/archive/` (los planes y `PROGRESS.md` son locales y están en `.gitignore`). No envíes secretos ni datos personales en prompts.
 
 ## Flujo de trabajo multiagente
 Roles definidos en `.agents/agents/`:

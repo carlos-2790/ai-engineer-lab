@@ -1,8 +1,8 @@
 # PROGRESS — <título de la tarea>
 
 <!--
-Log append-only. Se actualiza DESPUÉS de cada push con un commit `chore(progress): ...`.
-Los commits de progreso nunca se revierten: si un checkpoint se revierte, se agrega una fila nueva.
+Log append-only y local (plans/active/ y plans/archive/ están en .gitignore y nunca se suben al repo).
+Se actualiza DESPUÉS de cada commit/push. Si un checkpoint se revierte, se agrega una entrada nueva.
 -->
 
 **Plan:** [PLAN.md](./PLAN.md) · **Rama:** `plan/<slug>` · **Base:** `<hash>`
