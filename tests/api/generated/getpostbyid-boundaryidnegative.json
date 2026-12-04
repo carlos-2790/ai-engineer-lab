@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "approvedAt": "2026-12-03T12:45:27.076Z",
+    "model": "gemini-3.5-flash-lite",
+    "note": "auto: pasa contra la API"
+  },
+  "case": {
+    "name": "GetPostById_BoundaryIdNegative",
+    "method": "GET",
+    "path": "/posts/-1",
+    "expectedStatus": 404,
+    "expectedFields": [],
+    "category": "boundary",
+    "rationale": "Verifica el comportamiento con un ID negativo inválido."
+  }
+}

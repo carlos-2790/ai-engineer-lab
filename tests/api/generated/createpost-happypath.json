@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "approvedAt": "2026-12-03T12:45:26.113Z",
+    "model": "gemini-3.5-flash-lite",
+    "note": "auto: pasa contra la API"
+  },
+  "case": {
+    "name": "CreatePost_HappyPath",
+    "method": "POST",
+    "path": "/posts",
+    "body": {
+      "title": "foo",
+      "body": "bar",
+      "userId": 1
+    },
+    "expectedStatus": 201,
+    "expectedFields": [
+      "id",
+      "title",
+      "body",
+      "userId"
+    ],
+    "category": "happy_path",
+    "rationale": "Verifica la creación exitosa de un post con todos los campos requeridos."
+  }
+}

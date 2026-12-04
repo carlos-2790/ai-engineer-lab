@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "approvedAt": "2026-12-03T12:45:27.245Z",
+    "model": "gemini-3.5-flash-lite",
+    "note": "auto: pasa contra la API"
+  },
+  "case": {
+    "name": "CreatePost_SQLInjection_Security",
+    "method": "POST",
+    "path": "/posts",
+    "body": {
+      "title": "OR 1=1 --",
+      "body": "<script>alert('xss')</script>",
+      "userId": 1
+    },
+    "expectedStatus": 201,
+    "expectedFields": [
+      "id",
+      "title",
+      "body",
+      "userId"
+    ],
+    "category": "security",
+    "rationale": "Verifica cómo maneja la API entradas maliciosas comunes (SQLi/XSS) en los campos de texto."
+  }
+}

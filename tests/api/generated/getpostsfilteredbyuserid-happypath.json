@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "approvedAt": "2026-12-03T12:45:25.939Z",
+    "model": "gemini-3.5-flash-lite",
+    "note": "auto: pasa contra la API"
+  },
+  "case": {
+    "name": "GetPostsFilteredByUserId_HappyPath",
+    "method": "GET",
+    "path": "/posts?userId=1",
+    "expectedStatus": 200,
+    "expectedFields": [
+      "id",
+      "title",
+      "body",
+      "userId"
+    ],
+    "category": "happy_path",
+    "rationale": "Verifica el filtrado opcional por el parámetro query userId."
+  }
+}

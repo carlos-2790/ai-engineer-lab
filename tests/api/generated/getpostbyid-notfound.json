@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "approvedAt": "2026-12-03T12:45:26.413Z",
+    "model": "gemini-3.5-flash-lite",
+    "note": "auto: pasa contra la API"
+  },
+  "case": {
+    "name": "GetPostById_NotFound",
+    "method": "GET",
+    "path": "/posts/9999",
+    "expectedStatus": 404,
+    "expectedFields": [],
+    "category": "negative",
+    "rationale": "Verifica que se retorne 404 cuando se solicita un ID de post que no existe."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "JSONPlaceholder (subset)", "version": "1.0.0" },
+  "servers": [{ "url": "https://jsonplaceholder.typicode.com" }],
+  "paths": {
+    "/posts": {
+      "get": {
+        "summary": "Lista posts. Filtro opcional ?userId=",
+        "responses": { "200": { "description": "Array de Post" } }
+      },
+      "post": {
+        "summary": "Crea un post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["title", "body", "userId"],
+                "properties": {
+                  "title": { "type": "string" },
+                  "body": { "type": "string" },
+                  "userId": { "type": "integer" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Post creado, incluye id" } }
+      }
+    },
+    "/posts/{id}": {
+      "get": {
+        "summary": "Obtiene un post por id (1..100)",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": {
+          "200": { "description": "Post con id, userId, title, body" },
+          "404": { "description": "No existe" }
+        }
+      },
+      "delete": {
+        "summary": "Elimina un post",
+        "responses": { "200": { "description": "OK" } }
+      }
+    }
+  }
+}

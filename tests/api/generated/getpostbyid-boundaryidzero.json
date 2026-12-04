@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "approvedAt": "2026-12-03T12:45:27.054Z",
+    "model": "gemini-3.5-flash-lite",
+    "note": "auto: pasa contra la API"
+  },
+  "case": {
+    "name": "GetPostById_BoundaryIdZero",
+    "method": "GET",
+    "path": "/posts/0",
+    "expectedStatus": 404,
+    "expectedFields": [],
+    "category": "boundary",
+    "rationale": "Verifica el límite inferior del ID (rango válido especificado 1..100)."
+  }
+}

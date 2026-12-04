@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "approvedAt": "2026-12-03T12:45:25.909Z",
+    "model": "gemini-3.5-flash-lite",
+    "note": "auto: pasa contra la API"
+  },
+  "case": {
+    "name": "GetAllPosts_HappyPath",
+    "method": "GET",
+    "path": "/posts",
+    "expectedStatus": 200,
+    "expectedFields": [
+      "id",
+      "title",
+      "body",
+      "userId"
+    ],
+    "category": "happy_path",
+    "rationale": "Verifica que se puedan listar todos los posts correctamente."
+  }
+}

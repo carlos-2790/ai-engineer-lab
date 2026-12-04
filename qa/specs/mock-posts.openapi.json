@@ -1,0 +1,55 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Mock Posts API (con validación estricta)", "version": "1.0.0" },
+  "paths": {
+    "/posts": {
+      "get": {
+        "summary": "Lista posts. Filtro opcional ?userId= (entero) que devuelve solo los posts de ese usuario.",
+        "responses": { "200": { "description": "Array de Post" } }
+      },
+      "post": {
+        "summary": "Crea un post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["title", "body", "userId"],
+                "properties": {
+                  "title": { "type": "string" },
+                  "body": { "type": "string" },
+                  "userId": { "type": "integer" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Post creado, incluye id" },
+          "400": { "description": "Body inválido: falta algún campo requerido o tiene tipo incorrecto" }
+        }
+      }
+    },
+    "/posts/{id}": {
+      "get": {
+        "summary": "Obtiene un post por id entero",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": {
+          "200": { "description": "Post con id, userId, title, body" },
+          "400": { "description": "id no es un entero" },
+          "404": { "description": "No existe un post con ese id" }
+        }
+      },
+      "delete": {
+        "summary": "Elimina un post por id entero",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": {
+          "200": { "description": "Eliminado" },
+          "400": { "description": "id no es un entero" },
+          "404": { "description": "No existe un post con ese id" }
+        }
+      }
+    }
+  }
+}
